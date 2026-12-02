@@ -126,7 +126,7 @@ The final policy structure will be:
     └── My DIA Rule 2
 ```
 
-Ordering rows with `section_name: ""` (rules at the policy root, with no managed section) are excluded from `cato_bulk_dia_move_rule` and surfaced via the `unordered_rules` output instead; their order is creation order only.
+Ordering rows with `section_name: ""` (rules at the policy root, with no managed section) are excluded from `cato_bulk_dynamic_ip_allocation_move_rule` and surfaced via the `unordered_rules` output instead; their order is creation order only.
 
 ### Parameters
 
@@ -208,7 +208,7 @@ import {
   id = "dynamic_ip_allocation"
 }
 
-# cato_bulk_dia_move_rule.all_dia_rules is plan-time ordering orchestration —
+# cato_bulk_dynamic_ip_allocation_move_rule.all_dia_rules is plan-time ordering orchestration —
 # it has no live object of its own, so it is never imported; it's created on
 # the first apply after the resources above are adopted.
 ```
@@ -219,7 +219,7 @@ Preview the adoption before anything touches state:
 terraform plan
 ```
 
-Expect `N to import, 1 to add, 0 to change, 0 to destroy`. The "1 to add" is expected - it's `cato_bulk_dia_move_rule.all_dia_rules`, which **cannot be imported** (the provider implements no `ImportState` for it; it's a plan-time ordering/publish resource with no independent API identity of its own) and is always created fresh on the first apply after an import. Any *other* "change" on an imported section/rule means the JSON export is stale relative to the live policy - **re-export** (`catocli export dia_rules`) and regenerate the locals above, rather than letting `terraform apply` overwrite the live policy with stale config.
+Expect `N to import, 1 to add, 0 to change, 0 to destroy`. The "1 to add" is expected - it's `cato_bulk_dynamic_ip_allocation_move_rule.all_dia_rules`, which **cannot be imported** (the provider implements no `ImportState` for it; it's a plan-time ordering/publish resource with no independent API identity of its own) and is always created fresh on the first apply after an import. Any *other* "change" on an imported section/rule means the JSON export is stale relative to the live policy - **re-export** (`catocli export dia_rules`) and regenerate the locals above, rather than letting `terraform apply` overwrite the live policy with stale config.
 
 Once the plan is clean, adopt the resources into state:
 
@@ -375,7 +375,7 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [cato_bulk_dia_move_rule.all_dia_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_dia_move_rule) | resource |
+| [cato_bulk_dynamic_ip_allocation_move_rule.all_dia_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_dia_move_rule) | resource |
 | [cato_dynamic_ip_allocation_policy.policy](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/dynamic_ip_allocation_policy) | resource |
 | [cato_dynamic_ip_allocation_rule.rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/dynamic_ip_allocation_rule) | resource |
 | [cato_dynamic_ip_allocation_section.sections](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/dynamic_ip_allocation_section) | resource |
